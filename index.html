@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Josh! 🎾🎂</title>
+    <!-- Tailwind CSS for responsive layout & clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for playful comic/cartoon headings & Inter for crisp readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        .font-fun {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        /* Custom Tennis Court & Sky Background */
+        .court-gradient {
+            background: radial-gradient(circle at 50% 20%, #3b82f6 0%, #1d4ed8 55%, #1e3a8a 100%);
+        }
+        .court-lines {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.22) 2px, transparent 2px),
+                linear-gradient(to bottom, rgba(255,255,255,0.22) 2px, transparent 2px);
+            background-size: 90px 90px;
+        }
+
+        /* Character & Element Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes racketSwing {
+            0%, 100% { transform: rotate(-14deg); }
+            50% { transform: rotate(22deg); }
+        }
+        @keyframes fistPump {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            40% { transform: translateY(-14px) scale(1.06); }
+            70% { transform: translateY(-4px) scale(1.02); }
+        }
+        @keyframes cowFly {
+            0%, 100% { transform: rotate(-3deg) translateY(0px); }
+            25% { transform: rotate(3deg) translateY(-14px); }
+            50% { transform: rotate(-2deg) translateY(-5px); }
+            75% { transform: rotate(4deg) translateY(-16px); }
+        }
+        @keyframes wingFlapLeft {
+            0%, 100% { transform: rotate(0deg) scaleY(1); }
+            50% { transform: rotate(-26deg) scaleY(0.88); }
+        }
+        @keyframes wingFlapRight {
+            0%, 100% { transform: rotate(0deg) scaleY(1); }
+            50% { transform: rotate(26deg) scaleY(0.88); }
+        }
+        @keyframes haloGlow {
+            0%, 100% { transform: translateY(0px); opacity: 0.95; }
+            50% { transform: translateY(-4px); opacity: 1; }
+        }
+        @keyframes dogHop {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            30% { transform: translateY(-16px) scaleY(1.05); }
+            60% { transform: translateY(0) scaleY(0.95); }
+        }
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(-18deg); }
+            50% { transform: rotate(25deg); }
+        }
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+            50% { transform: scale(1.18) rotate(4deg); opacity: 0.85; }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-6deg); }
+            75% { transform: rotate(6deg); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            75% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+        .animate-racket { transform-origin: 70% 80%; animation: racketSwing 1.6s ease-in-out infinite; }
+        .animate-fist-pump { animation: fistPump 0.7s ease-in-out infinite; }
+        .animate-cow { transform-origin: bottom center; animation: cowFly 2.1s ease-in-out infinite; }
+        .animate-wing-left { transform-origin: 70px 135px; animation: wingFlapLeft 0.55s ease-in-out infinite; }
+        .animate-wing-right { transform-origin: 150px 135px; animation: wingFlapRight 0.55s ease-in-out infinite; }
+        .animate-halo { animation: haloGlow 1.8s ease-in-out infinite; }
+        .animate-dog { transform-origin: bottom center; animation: dogHop 1.3s ease-in-out infinite; }
+        .animate-tail { transform-origin: 20% 80%; animation: tailWag 0.35s ease-in-out infinite; }
+        .animate-flame { transform-origin: bottom center; animation: flameFlicker 0.45s ease-in-out infinite; }
+        .hover-wiggle:hover { animation: wiggle 0.4s ease-in-out infinite; }
+        .animate-pop { animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* Speech Bubble Pointer */
+        .speech-bubble {
+            position: relative;
+            background: #ffffff;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18);
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+            display: block;
+            width: 0;
+        }
+    </style>
+</head>
+<body class="court-gradient min-h-screen text-slate-800 relative">
+
+    <!-- Fullscreen Confetti & Bouncing Tennis Balls Canvas -->
+    <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+    <!-- =====================================================================
+         1. OPENING COVER GATE ("Tap to Open Birthday Surprise")
+    ====================================================================== -->
+    <div id="openingGate" onclick="openBirthdayCard()" class="fixed inset-0 z-30 flex items-center justify-center p-4 court-gradient court-lines transition-all duration-700 cursor-pointer">
+        <div id="openingCardBox" onclick="openBirthdayCard()" class="max-w-md w-full bg-white/10 backdrop-blur-md border-4 border-lime-300 rounded-3xl p-6 sm:p-8 text-center shadow-2xl transform transition hover:scale-105 cursor-pointer">
+            <div id="gateBadge" class="inline-block bg-lime-400 text-blue-950 font-fun font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-full mb-4 shadow">
+                TO THE 25 TIME GRAND SLAM WINNER
+            </div>
+
+            <!-- Court Crest Illustration -->
+            <div class="relative w-36 h-36 mx-auto my-3 flex items-center justify-center">
+                <div class="absolute inset-0 bg-orange-500 rounded-full animate-ping opacity-25"></div>
+                <div class="relative w-32 h-32 bg-gradient-to-tr from-orange-500 to-amber-400 rounded-full border-4 border-white flex items-center justify-center shadow-xl">
+                    <span class="text-6xl transform -rotate-12">🎾</span>
+                    <span class="absolute -bottom-1 -right-1 text-3xl bg-white rounded-full p-1 shadow">👑</span>
+                </div>
+            </div>
+
+            <h1 id="gateTitle" class="font-fun text-3xl sm:text-4xl font-bold text-white drop-shadow mb-2">
+                Happy Birthday Josh!
+            </h1>
+            <p id="gateSubtitle" class="text-blue-100 text-sm sm:text-base mb-6">
+                Jannik Sinner • Dogs • Cowr • Rackets • Cake • Gifts
+            </p>
+
+            <button id="openCardBtn" type="button" onclick="event.stopPropagation(); openBirthdayCard();" class="w-full py-4 px-6 bg-lime-400 hover:bg-lime-300 active:scale-95 text-blue-950 font-fun font-bold text-lg sm:text-xl rounded-2xl shadow-lg border-b-4 border-lime-600 transition-all flex items-center justify-center gap-3 cursor-pointer">
+                <span id="gateBtnText">Tap to Open Birthday Surprise</span>
+                <span class="text-2xl">🎉</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. MAIN INTERACTIVE BIRTHDAY CARD STAGE
+    ====================================================================== -->
+    <main id="mainCardStage" class="hidden court-lines min-h-screen py-6 px-3 sm:px-6 lg:px-8 flex flex-col items-center justify-between relative">
+        
+        <!-- Clean Top Control Bar -->
+        <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg border-2 border-lime-400 mb-6 z-20">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🏆</span>
+                <span id="topBarBrand" class="font-fun font-bold text-blue-900 text-xs sm:text-base">TO THE 25 TIME GRAND SLAM WINNER</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="replayEntranceBtn" type="button" onclick="replayEntrance()" class="px-3.5 py-2 bg-lime-400 hover:bg-lime-300 active:scale-95 text-blue-950 font-fun font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
+                    <span>🔄</span> <span>Replay Entrance</span>
+                </button>
+                <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-3.5 py-2 bg-blue-100 hover:bg-blue-200 active:scale-95 text-blue-900 font-fun font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer" title="Toggle Sound">
+                    <span id="soundLabel">🔊 Sound ON</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Card Container -->
+        <div class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-white overflow-hidden relative">
+            
+            <!-- Top Banner / Center Court Header -->
+            <div class="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 text-white py-5 px-6 text-center relative overflow-hidden">
+                <div class="flex items-center justify-center gap-3 flex-wrap">
+                    <span class="text-2xl sm:text-3xl animate-bounce">🎈</span>
+                    <h1 id="displayMainHeadline" class="font-fun text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight drop-shadow">
+                        Happy Birthday Josh!
+                    </h1>
+                    <span class="text-2xl sm:text-3xl animate-bounce">🎈</span>
+                </div>
+                <p id="displaySubheadline" class="text-orange-50 font-fun text-sm sm:text-lg mt-2">
+                    A chaotic, animated court-side birthday celebration for Josh.
+                </p>
+            </div>
+
+            <!-- Interactive Characters Arena -->
+            <div class="p-4 sm:p-8 bg-gradient-to-b from-sky-100 via-blue-50 to-emerald-100 relative">
+                
+                <!-- Hint Pill -->
+                <div class="text-center mb-4">
+                    <span id="displayStageHint" class="inline-block bg-blue-900/10 text-blue-900 text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full">
+                        👆 Tap Jannik, Cowr, or Ball-Boy Barkley to cycle their quotes!
+                    </span>
+                </div>
+
+                <!-- 3-Column Character Stage -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-8 pb-4">
+                    
+                    <!-- CHARACTER 1: COWR — GOD OF FLYING COWS -->
+                    <div id="cowCharacter" onclick="handleCowTap(event)" class="flex flex-col items-center cursor-pointer group relative">
+                        <!-- Speech Bubble -->
+                        <div id="cowBubble" class="speech-bubble px-4 py-2.5 mb-3 text-center max-w-[240px] border-2 border-pink-300 transition-all transform group-hover:scale-105">
+                            <p id="cowText" class="font-fun font-bold text-xs sm:text-sm text-pink-700">
+                                MOOOO-VELOUS! From cloud nine above the baseline, Cowr blesses Josh's birthday rally!
+                            </p>
+                        </div>
+
+                        <!-- Custom SVG Cowr, the God of Flying Cows (Flapping Angel Wings + Golden Halo) -->
+                        <div class="animate-cow w-48 h-48 sm:w-52 sm:h-52 relative flex items-center justify-center">
+                            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-xl">
+                                <!-- Left Divine Wing -->
+                                <g class="animate-wing-left">
+                                    <path d="M72,135 Q20,95 14,125 Q32,135 22,148 Q44,150 38,162 Q62,158 72,152 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+                                    <path d="M68,138 Q34,114 28,128" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+                                </g>
+                                <!-- Right Divine Wing -->
+                                <g class="animate-wing-right">
+                                    <path d="M148,135 Q200,95 206,125 Q188,135 198,148 Q176,150 182,162 Q158,158 148,152 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+                                    <path d="M152,138 Q186,114 192,128" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Floating Golden Halo -->
+                                <ellipse class="animate-halo" cx="110" cy="24" rx="28" ry="8" fill="none" stroke="#facc15" stroke-width="5"/>
+                                <ellipse class="animate-halo" cx="110" cy="24" rx="28" ry="8" fill="none" stroke="#fef08a" stroke-width="2"/>
+
+                                <!-- Ears -->
+                                <ellipse cx="62" cy="76" rx="18" ry="10" transform="rotate(-20 62 76)" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                                <ellipse cx="158" cy="76" rx="18" ry="10" transform="rotate(20 158 76)" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                                <!-- Golden Horns -->
+                                <path d="M82,58 Q70,36 86,44" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+                                <path d="M138,58 Q150,36 134,44" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+                                <!-- Body -->
+                                <rect x="65" y="122" width="90" height="75" rx="35" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+                                <!-- Cow Spots -->
+                                <ellipse cx="88" cy="150" rx="14" ry="18" fill="#1e293b"/>
+                                <ellipse cx="135" cy="168" rx="16" ry="12" fill="#1e293b"/>
+                                <!-- Head -->
+                                <rect x="68" y="54" width="84" height="78" rx="36" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+                                <circle cx="92" cy="74" r="11" fill="#1e293b"/>
+                                <!-- Divine Sunglasses -->
+                                <rect x="76" y="76" width="30" height="16" rx="5" fill="#0f172a"/>
+                                <rect x="114" y="76" width="30" height="16" rx="5" fill="#0f172a"/>
+                                <line x1="106" y1="82" x2="114" y2="82" stroke="#facc15" stroke-width="4"/>
+                                <line x1="80" y1="80" x2="90" y2="88" stroke="#38bdf8" stroke-width="2"/>
+                                <line x1="118" y1="80" x2="128" y2="88" stroke="#38bdf8" stroke-width="2"/>
+                                <!-- Pink Snout -->
+                                <rect x="78" y="98" width="64" height="32" rx="16" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/>
+                                <circle cx="96" cy="113" r="4" fill="#9d174d"/>
+                                <circle cx="124" cy="113" r="4" fill="#9d174d"/>
+                                <!-- Sky Cloud Under Hooves -->
+                                <path d="M62,204 Q75,190 92,198 Q110,186 128,198 Q145,190 158,204 Z" fill="#ffffff" opacity="0.9"/>
+                            </svg>
+                        </div>
+                        <span id="displayCowName" class="mt-1 bg-pink-600 text-white font-fun font-bold text-xs px-3.5 py-1 rounded-full shadow">
+                            Cowr
+                        </span>
+                        <span id="displayCowTagline" class="text-[11px] font-bold text-pink-900/80 mt-0.5 uppercase tracking-wide">
+                            GOD OF FLYING COWS
+                        </span>
+                    </div>
+
+                    <!-- CHARACTER 2: JANNIK SINNER (CENTER STAGE) -->
+                    <div id="jannikCharacter" onclick="handleJannikTap(event)" class="flex flex-col items-center cursor-pointer group relative order-first md:order-none">
+                        <!-- Speech Bubble -->
+                        <div id="jannikBubble" class="speech-bubble px-4 py-2.5 mb-3 text-center max-w-[255px] border-2 border-orange-300 transition-all transform group-hover:scale-105">
+                            <p id="jannikText" class="font-fun font-bold text-xs sm:text-sm text-orange-600">
+                                Vamos Josh! Time to hit a single hand backhand down the line winner!
+                            </p>
+                        </div>
+
+                        <!-- Custom Stylized SVG Jannik Sinner -->
+                        <div id="jannikAvatarBox" class="w-52 h-52 sm:w-56 sm:h-56 relative flex items-center justify-center">
+                            <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-xl">
+                                <!-- Signature Curly Red/Orange Hair Puff -->
+                                <g fill="#ea580c" stroke="#9a3412" stroke-width="2.5">
+                                    <circle cx="84" cy="64" r="15"/>
+                                    <circle cx="96" cy="52" r="16"/>
+                                    <circle cx="115" cy="48" r="17"/>
+                                    <circle cx="134" cy="52" r="16"/>
+                                    <circle cx="148" cy="64" r="15"/>
+                                    <circle cx="80" cy="78" r="12"/>
+                                    <circle cx="152" cy="78" r="12"/>
+                                </g>
+
+                                <!-- White Tennis Cap -->
+                                <path d="M84,60 C84,36 148,36 148,60 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                                <!-- Cap Visor Brim -->
+                                <path d="M84,60 Q116,70 156,60 Q135,52 84,60 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
+                                <!-- Fox Crest on Cap -->
+                                <polygon points="116,42 110,52 122,52" fill="#f97316"/>
+
+                                <!-- Torso / Orange & White Grand Slam Tennis Kit -->
+                                <path d="M76,142 Q116,130 156,142 L166,215 L66,215 Z" fill="#f97316" stroke="#1e293b" stroke-width="3.5"/>
+                                <!-- White Chest Stripe -->
+                                <path d="M72,168 L160,168 L162,186 L70,186 Z" fill="#ffffff"/>
+                                <!-- Neck -->
+                                <rect x="106" y="118" width="20" height="22" rx="8" fill="#fed7aa" stroke="#1e293b" stroke-width="3"/>
+
+                                <!-- Head -->
+                                <rect x="86" y="62" width="60" height="64" rx="28" fill="#fed7aa" stroke="#1e293b" stroke-width="3.5"/>
+                                <!-- Rosy Cheeks & Freckles -->
+                                <circle cx="98" cy="100" r="5" fill="#fb7185" opacity="0.45"/>
+                                <circle cx="134" cy="100" r="5" fill="#fb7185" opacity="0.45"/>
+                                <circle cx="101" cy="96" r="1.5" fill="#c2410c"/>
+                                <circle cx="131" cy="96" r="1.5" fill="#c2410c"/>
+
+                                <!-- Eyes & Confident Smile -->
+                                <circle cx="103" cy="88" r="4" fill="#1e293b"/>
+                                <circle cx="129" cy="88" r="4" fill="#1e293b"/>
+                                <path d="M104,106 Q116,118 128,106" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+
+                                <!-- Left Arm (Fist Pump / Wave) -->
+                                <path d="M76,148 Q52,130 58,104" fill="none" stroke="#fed7aa" stroke-width="14" stroke-linecap="round"/>
+                                <!-- White Wristband -->
+                                <rect x="50" y="106" width="16" height="10" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                                <circle cx="58" cy="98" r="10" fill="#fed7aa" stroke="#1e293b" stroke-width="3"/>
+
+                                <!-- Right Arm Swinging Tennis Racket -->
+                                <g class="animate-racket">
+                                    <path d="M154,148 Q178,136 184,114" fill="none" stroke="#fed7aa" stroke-width="14" stroke-linecap="round"/>
+                                    <!-- Racket Handle -->
+                                    <rect x="180" y="84" width="8" height="34" rx="3" fill="#1e293b"/>
+                                    <!-- Racket Head -->
+                                    <ellipse cx="184" cy="54" rx="22" ry="30" fill="#bef264" fill-opacity="0.35" stroke="#ea580c" stroke-width="5"/>
+                                    <!-- Strings -->
+                                    <line x1="174" y1="30" x2="174" y2="78" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="184" y1="24" x2="184" y2="84" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="194" y1="30" x2="194" y2="78" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="164" y1="44" x2="204" y2="44" stroke="#ffffff" stroke-width="1.5"/>
+                                    <line x1="164" y1="64" x2="204" y2="64" stroke="#ffffff" stroke-width="1.5"/>
+                                    <!-- Glowing Birthday Tennis Ball -->
+                                    <circle cx="212" cy="40" r="11" fill="#bef264" stroke="#65a30d" stroke-width="2.5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span id="displayJannikName" class="mt-1 bg-orange-500 text-white font-fun font-bold text-xs sm:text-sm px-4 py-1 rounded-full shadow">
+                            Jannik Sinner
+                        </span>
+                        <span id="displayJannikTagline" class="text-[11px] font-bold text-orange-900/80 mt-0.5 uppercase tracking-wide">
+                            CARROT TOP &amp; BACKHAND
+                        </span>
+                    </div>
+
+                    <!-- CHARACTER 3: TENNIS PUPPY -->
+                    <div id="dogCharacter" onclick="handleDogTap(event)" class="flex flex-col items-center cursor-pointer group relative">
+                        <!-- Speech Bubble -->
+                        <div id="dogBubble" class="speech-bubble px-4 py-2.5 mb-3 text-center max-w-[235px] transition-all transform group-hover:scale-105">
+                            <p id="dogText" class="font-fun font-bold text-xs sm:text-sm text-amber-700">
+                                Woof! I fetched 67 fuzzy yellow balls and one giant birthday bone for Josh!
+                            </p>
+                        </div>
+
+                        <!-- Custom SVG Tennis Puppy with Sweatband & Wagging Tail -->
+                        <div class="animate-dog w-44 h-44 sm:w-48 sm:h-48 relative flex items-center justify-center">
+                            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-lg">
+                                <!-- Wagging Tail -->
+                                <path class="animate-tail" d="M152,165 Q186,140 178,120" fill="none" stroke="#d97706" stroke-width="12" stroke-linecap="round"/>
+                                <!-- Puppy Body -->
+                                <rect x="74" y="124" width="76" height="72" rx="34" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+                                <!-- White Belly Patch -->
+                                <ellipse cx="112" cy="164" rx="20" ry="26" fill="#fef3c7"/>
+                                <!-- Floppy Ears -->
+                                <ellipse cx="66" cy="88" rx="16" ry="30" transform="rotate(18 66 88)" fill="#b45309" stroke="#78350f" stroke-width="3.5"/>
+                                <ellipse cx="158" cy="88" rx="16" ry="30" transform="rotate(-18 158 88)" fill="#b45309" stroke="#78350f" stroke-width="3.5"/>
+                                <!-- Puppy Head -->
+                                <circle cx="112" cy="86" r="42" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+                                <!-- Tennis Sweatband on Forehead -->
+                                <rect x="72" y="62" width="80" height="13" rx="6" fill="#bef264" stroke="#3f6212" stroke-width="2.5"/>
+                                <line x1="74" y1="68" x2="150" y2="68" stroke="#ffffff" stroke-width="3"/>
+                                <!-- Eyes -->
+                                <circle cx="96" cy="88" r="5.5" fill="#1e293b"/>
+                                <circle cx="94" cy="86" r="2" fill="#ffffff"/>
+                                <circle cx="128" cy="88" r="5.5" fill="#1e293b"/>
+                                <circle cx="126" cy="86" r="2" fill="#ffffff"/>
+                                <!-- Muzzle & Nose -->
+                                <ellipse cx="112" cy="105" rx="20" ry="15" fill="#fef3c7"/>
+                                <ellipse cx="112" cy="99" rx="8" ry="5.5" fill="#1e293b"/>
+                                <!-- Happy Tongue -->
+                                <path d="M105,112 Q112,128 119,112 Z" fill="#fb7185" stroke="#be185d" stroke-width="2"/>
+                                <!-- Bouncing Tennis Ball in Front -->
+                                <circle cx="62" cy="182" r="16" fill="#bef264" stroke="#4d7c0f" stroke-width="3"/>
+                                <path d="M50,174 Q62,182 50,190" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                                <path d="M74,174 Q62,182 74,190" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                        <span id="displayDogName" class="mt-1 bg-amber-100 text-amber-900 font-fun font-bold text-xs px-3 py-1 rounded-full border border-amber-300">
+                            Ball-Boy Barkley
+                        </span>
+                        <span id="displayDogTagline" class="text-[11px] font-bold text-amber-900/80 mt-0.5 uppercase tracking-wide">
+                            GOODEST TENNIS PUP
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- =====================================================================
+                 3. INTERACTIVE BIRTHDAY CAKE & MYSTERY GIFTS SECTION
+            ====================================================================== -->
+            <div class="p-6 sm:p-8 bg-white border-t-4 border-dashed border-blue-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- LEFT: INTERACTIVE GRAND SLAM BIRTHDAY CAKE (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col items-center bg-gradient-to-b from-amber-50 to-orange-50 p-5 rounded-3xl border-2 border-orange-200 shadow-inner">
+                    <h2 id="displayCakeTitle" class="font-fun font-bold text-xl sm:text-2xl text-blue-950 mb-1">
+                        🎂 Birthday Cake &amp; Candles
+                    </h2>
+                    <p id="cakeStatusText" class="text-xs sm:text-sm text-slate-600 mb-3 text-center">
+                        Candles are lit — make a wish, Josh!
+                    </p>
+
+                    <!-- SVG Multi-Tiered Tennis Birthday Cake -->
+                    <div id="birthdayCakeBox" onclick="toggleCandles()" class="w-56 h-52 cursor-pointer relative flex items-center justify-center" title="Click to blow out candles!">
+                        <svg viewBox="0 0 240 220" class="w-full h-full drop-shadow-md">
+                            <!-- Cake Stand -->
+                            <ellipse cx="120" cy="202" rx="95" ry="12" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+                            <rect x="108" y="185" width="24" height="18" fill="#94a3b8"/>
+
+                            <!-- Bottom Tier (Court Blue) -->
+                            <rect x="42" y="132" width="156" height="54" rx="14" fill="#2563eb" stroke="#1e3a8a" stroke-width="3.5"/>
+                            <!-- Frosting Drips -->
+                            <path d="M42,142 Q55,156 68,142 Q81,156 94,142 Q107,156 120,142 Q133,156 146,142 Q159,156 172,142 Q185,156 198,142 L198,136 L42,136 Z" fill="#ffffff"/>
+                            <!-- Frosting Plaque -->
+                            <rect x="64" y="154" width="112" height="22" rx="8" fill="#1e3a8a"/>
+                            <text id="displayCakeFrostingLabel" x="120" y="169" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">
+                                25X SLAM KING JOSH
+                            </text>
+
+                            <!-- Top Tier (Sinner Orange) -->
+                            <rect x="66" y="84" width="108" height="48" rx="12" fill="#f97316" stroke="#9a3412" stroke-width="3.5"/>
+                            <path d="M66,94 Q79,106 92,94 Q105,106 118,94 Q131,106 144,94 Q157,106 174,94 L174,88 L66,88 Z" fill="#fef08a"/>
+                            <!-- Mini Tennis Balls on Top Tier -->
+                            <circle cx="92" cy="115" r="7" fill="#bef264" stroke="#4d7c0f" stroke-width="1.5"/>
+                            <circle cx="120" cy="115" r="7" fill="#bef264" stroke="#4d7c0f" stroke-width="1.5"/>
+                            <circle cx="148" cy="115" r="7" fill="#bef264" stroke="#4d7c0f" stroke-width="1.5"/>
+
+                            <!-- 3 Candles -->
+                            <g id="candlesGroup">
+                                <!-- Candle 1 -->
+                                <rect x="86" y="52" width="10" height="32" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+                                <g class="candle-flame animate-flame">
+                                    <path d="M91,28 Q100,42 91,50 Q82,42 91,28 Z" fill="#facc15"/>
+                                    <circle cx="91" cy="43" r="3" fill="#f97316"/>
+                                </g>
+                                <!-- Candle 2 (Center) -->
+                                <rect x="115" y="46" width="10" height="38" rx="3" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+                                <g class="candle-flame animate-flame">
+                                    <path d="M120,22 Q129,36 120,44 Q111,36 120,22 Z" fill="#facc15"/>
+                                    <circle cx="120" cy="37" r="3" fill="#f97316"/>
+                                </g>
+                                <!-- Candle 3 -->
+                                <rect x="144" y="52" width="10" height="32" rx="3" fill="#a3e635" stroke="#3f6212" stroke-width="2"/>
+                                <g class="candle-flame animate-flame">
+                                    <path d="M149,28 Q158,42 149,50 Q140,42 149,28 Z" fill="#facc15"/>
+                                    <circle cx="149" cy="43" r="3" fill="#f97316"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <button id="blowCandlesBtn" type="button" onclick="toggleCandles()" class="mt-2 w-full py-3 px-4 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 active:scale-95 text-white font-fun font-bold text-base rounded-2xl shadow-md transition cursor-pointer">
+                        🕯️ Blow Out Candles
+                    </button>
+                </div>
+
+                <!-- RIGHT: INTERACTIVE MYSTERY GIFT BOXES (7 cols) -->
+                <div class="lg:col-span-7 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 id="displayGiftsSectionTitle" class="font-fun font-bold text-xl sm:text-2xl text-blue-950">
+                            🎁 Mystery Birthday Gifts
+                        </h2>
+                        <span class="text-xs font-bold bg-lime-200 text-lime-900 px-2.5 py-1 rounded-full">
+                            4 Surprises
+                        </span>
+                    </div>
+
+                    <!-- 2x2 Grid of Gift Boxes -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                        <button type="button" onclick="openGiftBox(0, this)" class="gift-btn hover-wiggle bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-4 rounded-2xl shadow-lg border-b-4 border-indigo-800 flex flex-col items-center justify-center gap-1 cursor-pointer transition">
+                            <span class="text-4xl">🎁</span>
+                            <span class="font-fun font-bold text-xs">Gift 1</span>
+                        </button>
+                        <button type="button" onclick="openGiftBox(1, this)" class="gift-btn hover-wiggle bg-gradient-to-br from-pink-500 to-rose-600 text-white p-4 rounded-2xl shadow-lg border-b-4 border-rose-800 flex flex-col items-center justify-center gap-1 cursor-pointer transition">
+                            <span class="text-4xl">🎁</span>
+                            <span class="font-fun font-bold text-xs">Gift 2</span>
+                        </button>
+                        <button type="button" onclick="openGiftBox(2, this)" class="gift-btn hover-wiggle bg-gradient-to-br from-amber-400 to-orange-500 text-white p-4 rounded-2xl shadow-lg border-b-4 border-orange-700 flex flex-col items-center justify-center gap-1 cursor-pointer transition">
+                            <span class="text-4xl">🎁</span>
+                            <span class="font-fun font-bold text-xs">Gift 3</span>
+                        </button>
+                        <button type="button" onclick="openGiftBox(3, this)" class="gift-btn hover-wiggle bg-gradient-to-br from-lime-400 to-emerald-600 text-white p-4 rounded-2xl shadow-lg border-b-4 border-emerald-800 flex flex-col items-center justify-center gap-1 cursor-pointer transition">
+                            <span class="text-4xl">🎁</span>
+                            <span class="font-fun font-bold text-xs">Gift 4</span>
+                        </button>
+                    </div>
+
+                    <!-- Unwrapped Fortune / Joke Display Card -->
+                    <div id="giftRevealBox" class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 min-h-[125px] flex flex-col items-center justify-center text-center transition-all">
+                        <span id="giftRevealEmoji" class="text-4xl mb-1">✨</span>
+                        <h3 id="giftRevealTitle" class="font-fun font-bold text-lg text-blue-900">
+                            Tap each wrapped box to unwrap a surprise!
+                        </h3>
+                        <p id="giftRevealText" class="text-sm text-slate-600 mt-1">
+                            Each box holds a special blessing from Jannik, Cowr, or Ball-Boy Barkley.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Strip -->
+            <div class="bg-blue-950 text-blue-200 text-xs py-3 px-6 flex flex-wrap justify-between items-center gap-2">
+                <span id="displayFooterSignoff">🎾 Game, Set, Match — Happy Birthday Josh!</span>
+                <span>Made with 🦊 + 🪽🐮 + 🐶</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         JAVASCRIPT: CLEAN, SELF-CONTAINED & RELIABLE INTERACTIONS
+    ====================================================================== -->
+    <script>
+        /* -----------------------------------------------------------------
+           0. QUOTES & GIFTS DATA
+        ----------------------------------------------------------------- */
+        const jannikQuotes = [
+            "Vamos Josh! Time to hit a single hand backhand down the line winner!",
+            "That footwork after 3 buckets of biryani is crazy!",
+            "Bow to the aura king!",
+            "Biriyani grease helps generate more top spin!"
+        ];
+
+        const cowQuotes = [
+            "MOOOO-VELOUS! From cloud nine above the baseline, Cowr blesses Josh's birthday rally!",
+            "I am Cowr, God of Flying Cows—my hooves glide past lines faster than a drop shot!",
+            "May your birthday cake rise higher than a flying cow at altitude!",
+            "All flying cows are cows but not all cows can fly"
+        ];
+
+        const dogQuotes = [
+            "Woof! I fetched 67 fuzzy yellow balls and one giant birthday bone for Josh!",
+            "Ay, mi gatito, miau, miau 🎵🐾",
+            "Save me a chicken piece josh",
+            "10/10 tail wags for Josh today. Zero double faults allowed!"
+        ];
+
+        const giftsData = [
+            {
+                emoji: "🍗",
+                title: "🍗 Biryani Aura Boost",
+                text: "The biriyani you ate will make you serve 4 aces in a row aura king."
+            },
+            {
+                emoji: "🌀",
+                title: "🌀 Tweener Deuce Mastery",
+                text: "Josh wins every deuce point with a tweener"
+            },
+            {
+                emoji: "🪽",
+                title: "🪽 Winged Blessing of Cowr",
+                text: "Cowr, God of Flying Cows, decrees zero unforced errors on Josh's birthday!"
+            },
+            {
+                emoji: "🎾",
+                title: "🎾 EZONE Racket",
+                text: "A fresh EZONE racket ready for massive spin and winners!"
+            }
+        ];
+
+        let jannikIdx = 0;
+        let cowIdx = 0;
+        let dogIdx = 0;
+        let candlesLit = true;
+        let cardOpened = false;
+
+        /* -----------------------------------------------------------------
+           1. WEB AUDIO API SOUND EFFECTS
+        ----------------------------------------------------------------- */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            if (!audioCtx) {
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTennisStrikeSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+                gain.gain.setValueAtTime(0.35, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.26);
+
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                    const cOsc = audioCtx.createOscillator();
+                    const cGain = audioCtx.createGain();
+                    cOsc.type = 'sine';
+                    cOsc.frequency.setValueAtTime(freq, now + 0.08 + idx * 0.06);
+                    cGain.gain.setValueAtTime(0.15, now + 0.08 + idx * 0.06);
+                    cGain.gain.exponentialRampToValueAtTime(0.005, now + 0.4 + idx * 0.06);
+                    cOsc.connect(cGain);
+                    cGain.connect(audioCtx.destination);
+                    cOsc.start(now + 0.08 + idx * 0.06);
+                    cOsc.stop(now + 0.42 + idx * 0.06);
+                });
+            } catch (e) {}
+        }
+
+        function playMooSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(135, now);
+                osc.frequency.linearRampToValueAtTime(150, now + 0.15);
+                osc.frequency.exponentialRampToValueAtTime(105, now + 0.55);
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(420, now);
+
+                gain.gain.setValueAtTime(0.01, now);
+                gain.gain.linearRampToValueAtTime(0.24, now + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.58);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.6);
+
+                [587.33, 880, 1174.66].forEach((freq, i) => {
+                    const harp = audioCtx.createOscillator();
+                    const hGain = audioCtx.createGain();
+                    harp.type = 'sine';
+                    harp.frequency.setValueAtTime(freq, now + 0.12 + i * 0.08);
+                    hGain.gain.setValueAtTime(0.12, now + 0.12 + i * 0.08);
+                    hGain.gain.exponentialRampToValueAtTime(0.002, now + 0.65 + i * 0.08);
+                    harp.connect(hGain);
+                    hGain.connect(audioCtx.destination);
+                    harp.start(now + 0.12 + i * 0.08);
+                    harp.stop(now + 0.68 + i * 0.08);
+                });
+            } catch (e) {}
+        }
+
+        function playBarkSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                [0, 0.18].forEach(offset => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(340, now + offset);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + offset + 0.11);
+                    gain.gain.setValueAtTime(0.18, now + offset);
+                    gain.gain.exponentialRampToValueAtTime(0.005, now + offset + 0.12);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + offset);
+                    osc.stop(now + offset + 0.13);
+                });
+            } catch (e) {}
+        }
+
+        function playBirthdayFanfare() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const notes = [
+                    { f: 392.00, t: 0.00, d: 0.22 },
+                    { f: 392.00, t: 0.25, d: 0.22 },
+                    { f: 440.00, t: 0.50, d: 0.45 },
+                    { f: 392.00, t: 1.00, d: 0.45 },
+                    { f: 523.25, t: 1.50, d: 0.45 },
+                    { f: 493.88, t: 2.00, d: 0.80 }
+                ];
+                notes.forEach(n => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(n.f, now + n.t);
+                    gain.gain.setValueAtTime(0.22, now + n.t);
+                    gain.gain.exponentialRampToValueAtTime(0.005, now + n.t + n.d);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + n.t);
+                    osc.stop(now + n.t + n.d + 0.02);
+                });
+            } catch (e) {}
+        }
+
+        /* -----------------------------------------------------------------
+           2. CANVAS CONFETTI & BOUNCING TENNIS BALLS PARTICLE ENGINE
+        ----------------------------------------------------------------- */
+        const canvas = document.getElementById('celebrationCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let particles = [];
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function spawnCelebrationBurst(originX = window.innerWidth / 2, originY = window.innerHeight / 3, count = 75) {
+            if (!canvas || !ctx) return;
+            const colors = ['#f97316', '#bef264', '#38bdf8', '#ec4899', '#facc15', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const isTennisBall = i % 9 === 0;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 9;
+                particles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    size: isTennisBall ? 11 : (5 + Math.random() * 6),
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    isTennisBall,
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    life: 1.0,
+                    decay: 0.008 + Math.random() * 0.008
+                });
+            }
+        }
+
+        function animateParticles() {
+            if (canvas && ctx) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.22;
+                    p.vx *= 0.99;
+                    p.rotation += p.vRot;
+                    p.life -= p.decay;
+
+                    if (p.y + p.size > canvas.height && p.vy > 0 && p.isTennisBall) {
+                        p.vy *= -0.68;
+                        p.y = canvas.height - p.size;
+                    }
+
+                    if (p.life <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+
+                    if (p.isTennisBall) {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                        ctx.fillStyle = '#bef264';
+                        ctx.fill();
+                        ctx.lineWidth = 2;
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.stroke();
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    }
+                    ctx.restore();
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /* -----------------------------------------------------------------
+           3. OPENING GATE & TOP BAR CONTROLS
+        ----------------------------------------------------------------- */
+        function openBirthdayCard() {
+            if (cardOpened) return;
+            cardOpened = true;
+            playTennisStrikeSound();
+
+            const openingGate = document.getElementById('openingGate');
+            const mainCardStage = document.getElementById('mainCardStage');
+
+            if (openingGate) {
+                openingGate.classList.add('opacity-0', 'scale-110', 'pointer-events-none');
+            }
+
+            setTimeout(() => {
+                if (openingGate) openingGate.classList.add('hidden');
+                if (mainCardStage) mainCardStage.classList.remove('hidden');
+                spawnCelebrationBurst(window.innerWidth / 2, window.innerHeight / 3, 100);
+            }, 350);
+        }
+
+        function replayEntrance() {
+            cardOpened = false;
+            const openingGate = document.getElementById('openingGate');
+            const mainCardStage = document.getElementById('mainCardStage');
+            if (mainCardStage) mainCardStage.classList.add('hidden');
+            if (openingGate) {
+                openingGate.classList.remove('hidden', 'opacity-0', 'scale-110', 'pointer-events-none');
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const label = document.getElementById('soundLabel');
+            if (label) {
+                label.textContent = soundEnabled ? '🔊 Sound ON' : '🔇 Sound OFF';
+            }
+        }
+
+        /* -----------------------------------------------------------------
+           4. CHARACTER INTERACTIONS (JANNIK SINNER, COWR, DOG)
+        ----------------------------------------------------------------- */
+        function handleJannikTap(e) {
+            playTennisStrikeSound();
+            jannikIdx = (jannikIdx + 1) % jannikQuotes.length;
+            const textEl = document.getElementById('jannikText');
+            if (textEl) textEl.textContent = jannikQuotes[jannikIdx];
+
+            const avatar = document.getElementById('jannikAvatarBox');
+            if (avatar) {
+                avatar.classList.add('animate-fist-pump');
+                setTimeout(() => avatar.classList.remove('animate-fist-pump'), 1400);
+            }
+
+            if (e && e.currentTarget) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
+            }
+        }
+
+        function handleCowTap(e) {
+            playMooSound();
+            cowIdx = (cowIdx + 1) % cowQuotes.length;
+            const textEl = document.getElementById('cowText');
+            if (textEl) textEl.textContent = cowQuotes[cowIdx];
+
+            if (e && e.currentTarget) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+            }
+        }
+
+        function handleDogTap(e) {
+            playBarkSound();
+            dogIdx = (dogIdx + 1) % dogQuotes.length;
+            const textEl = document.getElementById('dogText');
+            if (textEl) textEl.textContent = dogQuotes[dogIdx];
+
+            if (e && e.currentTarget) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
+            }
+        }
+
+        /* -----------------------------------------------------------------
+           5. INTERACTIVE BIRTHDAY CAKE (BLOW OUT / RELIGHT CANDLES)
+        ----------------------------------------------------------------- */
+        function toggleCandles() {
+            const flames = document.querySelectorAll('.candle-flame');
+            const blowCandlesBtn = document.getElementById('blowCandlesBtn');
+            const cakeStatusText = document.getElementById('cakeStatusText');
+
+            candlesLit = !candlesLit;
+            if (!candlesLit) {
+                flames.forEach(f => f.style.display = 'none');
+                if (blowCandlesBtn) blowCandlesBtn.textContent = '🔥 Relight Candles!';
+                if (cakeStatusText) cakeStatusText.textContent = '🎉 Wish made! Sweet victory on and off the court!';
+                playBirthdayFanfare();
+
+                const cakeBox = document.getElementById('birthdayCakeBox');
+                if (cakeBox) {
+                    const cakeRect = cakeBox.getBoundingClientRect();
+                    spawnCelebrationBurst(cakeRect.left + cakeRect.width / 2, cakeRect.top + 40, 110);
+                }
+
+                const avatar = document.getElementById('jannikAvatarBox');
+                const jannikText = document.getElementById('jannikText');
+                if (avatar) {
+                    avatar.classList.add('animate-fist-pump');
+                    setTimeout(() => avatar.classList.remove('animate-fist-pump'), 2100);
+                }
+                if (jannikText) jannikText.textContent = jannikQuotes[2];
+            } else {
+                flames.forEach(f => f.style.display = 'block');
+                if (blowCandlesBtn) blowCandlesBtn.textContent = '🕯️ Blow Out Candles';
+                if (cakeStatusText) cakeStatusText.textContent = 'Candles are lit — make a wish, Josh!';
+                playTennisStrikeSound();
+            }
+        }
+
+        /* -----------------------------------------------------------------
+           6. INTERACTIVE MYSTERY GIFT BOXES
+        ----------------------------------------------------------------- */
+        function openGiftBox(idx, btnEl) {
+            const gift = giftsData[idx];
+            if (!gift) return;
+
+            playTennisStrikeSound();
+            if (btnEl) {
+                const rect = btnEl.getBoundingClientRect();
+                spawnCelebrationBurst(rect.left + rect.width / 2, rect.top, 45);
+            }
+
+            const giftRevealBox = document.getElementById('giftRevealBox');
+            const giftRevealEmoji = document.getElementById('giftRevealEmoji');
+            const giftRevealTitle = document.getElementById('giftRevealTitle');
+            const giftRevealText = document.getElementById('giftRevealText');
+
+            if (giftRevealBox) {
+                giftRevealBox.classList.remove('animate-pop');
+                void giftRevealBox.offsetWidth;
+                giftRevealBox.classList.add('animate-pop');
+            }
+            if (giftRevealEmoji) giftRevealEmoji.textContent = gift.emoji;
+            if (giftRevealTitle) giftRevealTitle.textContent = gift.title;
+            if (giftRevealText) giftRevealText.textContent = gift.text;
+        }
+    </script>
+</body>
+</html>
